@@ -1,0 +1,16 @@
+# Build output
+build/
+firmware/build/
+mx.scratch
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.swp
+
+# draw.io backup files
+*.bkp
+.$*.bkp

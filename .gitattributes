@@ -1,0 +1,7 @@
+# Normalize line endings in the repository (LF); checkout follows each user's OS setting
+* text=auto
+
+# Binary files
+*.png binary
+*.jpg binary
+*.pdf binary
