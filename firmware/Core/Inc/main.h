@@ -71,14 +71,26 @@ void Error_Handler(void);
 #define LPUART1_TX_GPIO_Port GPIOA
 #define LPUART1_RX_Pin GPIO_PIN_3
 #define LPUART1_RX_GPIO_Port GPIOA
-#define LD2_Pin GPIO_PIN_5
-#define LD2_GPIO_Port GPIOA
+#define SERVO_PWM_Pin GPIO_PIN_14
+#define SERVO_PWM_GPIO_Port GPIOB
+#define MOTOR_L_PWM_Pin GPIO_PIN_8
+#define MOTOR_L_PWM_GPIO_Port GPIOA
+#define MOTOR_R_PWM_Pin GPIO_PIN_9
+#define MOTOR_R_PWM_GPIO_Port GPIOA
 #define T_SWDIO_Pin GPIO_PIN_13
 #define T_SWDIO_GPIO_Port GPIOA
 #define T_SWCLK_Pin GPIO_PIN_14
 #define T_SWCLK_GPIO_Port GPIOA
 #define T_SWO_Pin GPIO_PIN_3
 #define T_SWO_GPIO_Port GPIOB
+#define ENC_L_A_Pin GPIO_PIN_4
+#define ENC_L_A_GPIO_Port GPIOB
+#define ENC_L_B_Pin GPIO_PIN_5
+#define ENC_L_B_GPIO_Port GPIOB
+#define ENC_R_A_Pin GPIO_PIN_6
+#define ENC_R_A_GPIO_Port GPIOB
+#define ENC_R_B_Pin GPIO_PIN_7
+#define ENC_R_B_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
