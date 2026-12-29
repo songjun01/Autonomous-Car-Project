@@ -22,6 +22,7 @@
 #include "dma.h"
 #include "fdcan.h"
 #include "i2c.h"
+#include "usart.h"
 #include "tim.h"
 #include "gpio.h"
 
@@ -100,6 +101,7 @@ int main(void)
   MX_I2C3_Init();
   MX_ADC1_Init();
   MX_FDCAN1_Init();
+  MX_LPUART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
   HAL_TIM_Base_Start_IT(&htim6);
