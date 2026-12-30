@@ -113,6 +113,11 @@ int main(void)
 
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 850);
+
+
+  // 서보 PWM CCR 2000으로 설정
+  HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
+  __HAL_TIM_SET_COMPARE(&htim15, TIM_CHANNEL_1, 2000);
   
 
   /* USER CODE END 2 */
