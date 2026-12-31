@@ -141,5 +141,10 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 
 /* USER CODE BEGIN 1 */
 
+int _write(int file, char *p, int len) {
+	HAL_UART_Transmit(&hlpuart1, (uint8_t *)p, len, 10);
+	return len;
+}
+
 /* USER CODE END 1 */
 

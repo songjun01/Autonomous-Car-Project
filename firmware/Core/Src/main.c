@@ -29,6 +29,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include <stdio.h>
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -49,6 +51,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+
+uint8_t rx_data[10];
 
 /* USER CODE END PV */
 
@@ -106,6 +110,8 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim6);
 
+  HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 10);
+
   /* USER CODE END 2 */
 
 
@@ -117,6 +123,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+
+
+    HAL_Delay(3000);
 
   }
   /* USER CODE END 3 */
@@ -174,6 +183,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     if (htim->Instance == TIM6)
     {
 
+    }
+}
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == LPUART1)
+    {
+        // Process received data in rx_data buffer
+        // For example, you can print the received data
+        printf("Received data: %s\n\r", rx_data);
+
+        // Restart UART reception for the next data
+        HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 10);
     }
 }
 
