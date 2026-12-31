@@ -31,6 +31,8 @@
 
 #include <stdio.h>
 
+#include "motor.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,7 +54,27 @@
 
 /* USER CODE BEGIN PV */
 
-uint8_t rx_data[10];
+Motor motor_L = {
+    .htim = &htim1,
+    .channel = TIM_CHANNEL_1,
+    .dir_port = MOTOR_L_DIR_GPIO_Port,
+    .dir_pin = MOTOR_L_DIR_Pin,
+    .forward_level = GPIO_PIN_SET,
+    .duty_permille = 0
+};
+
+Motor motor_R = {
+    .htim = &htim1,
+    .channel = TIM_CHANNEL_2,
+    .dir_port = MOTOR_R_DIR_GPIO_Port,
+    .dir_pin = MOTOR_R_DIR_Pin,
+    .forward_level = GPIO_PIN_RESET,
+    .duty_permille = 0
+};
+
+uint8_t rx_data;
+
+volatile uint8_t rx_cmd = 0;
 
 /* USER CODE END PV */
 
@@ -110,7 +132,10 @@ int main(void)
 
   HAL_TIM_Base_Start_IT(&htim6);
 
-  HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 10);
+  HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 1);
+
+  Motor_Init(&motor_L);
+  Motor_Init(&motor_R);
 
   /* USER CODE END 2 */
 
@@ -124,8 +149,36 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
+    __disable_irq();
+    uint8_t cmd = rx_cmd;
+    rx_cmd = 0;
+    __enable_irq();
 
-    HAL_Delay(3000);
+    switch (cmd)
+    {
+      case 'w':
+        Motor_SetDuty(&motor_L, 100);
+        Motor_SetDuty(&motor_R, 100);
+        break;
+
+      case 's':
+        Motor_SetDuty(&motor_L, -100);
+        Motor_SetDuty(&motor_R, -100);
+        break;
+
+      case 'x':
+        Motor_Stop(&motor_L);
+        Motor_Stop(&motor_R);
+        break;
+
+      default:
+        break;
+    }
+
+    if (cmd != 0)
+    {
+      printf("cmd: %c\r\n", cmd);
+    }
 
   }
   /* USER CODE END 3 */
@@ -190,12 +243,19 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart->Instance == LPUART1)
     {
-        // Process received data in rx_data buffer
-        // For example, you can print the received data
-        printf("Received data: %s\n\r", rx_data);
+      if ((rx_data == 'w') || (rx_data == 's') || (rx_data == 'x'))
+        {
+            rx_cmd = rx_data;
+        }
+        HAL_UART_Receive_IT(&hlpuart1, &rx_data, 1);
+    }
+}
 
-        // Restart UART reception for the next data
-        HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 10);
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == LPUART1)
+    {
+        HAL_UART_Receive_IT(&hlpuart1, &rx_data, 1);
     }
 }
 
