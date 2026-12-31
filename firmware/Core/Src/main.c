@@ -108,11 +108,6 @@ int main(void)
 
   /* USER CODE END 2 */
 
-  /* Initialize led */
-  BSP_LED_Init(LED_GREEN);
-
-  /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
-  BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -176,15 +171,9 @@ void SystemClock_Config(void)
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-    static uint16_t ms = 0;
-
     if (htim->Instance == TIM6)
     {
-        if (++ms >= 1000)
-        {
-            ms = 0;
-            BSP_LED_Toggle(LED_GREEN);
-        }
+
     }
 }
 
