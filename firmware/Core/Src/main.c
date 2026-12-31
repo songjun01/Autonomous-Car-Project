@@ -50,6 +50,10 @@
 
 /* USER CODE BEGIN PV */
 
+// 엔코더 카운트 변수
+volatile int16_t enc_cnt_TIM3 = 0;
+volatile int16_t enc_cnt_TIM4 = 0;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -118,6 +122,11 @@ int main(void)
   // 서보 PWM CCR 2000으로 설정
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
   __HAL_TIM_SET_COMPARE(&htim15, TIM_CHANNEL_1, 2000);
+
+
+  // 엔코더 카운트 시작
+  HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+  HAL_TIM_Encoder_Start(&htim4, TIM_CHANNEL_ALL);
   
 
   /* USER CODE END 2 */
@@ -135,9 +144,13 @@ int main(void)
 
     /* USER CODE END WHILE */
 
-
-
     /* USER CODE BEGIN 3 */
+
+        // 엔코더 카운트 읽기
+    enc_cnt_TIM3 = (int16_t)__HAL_TIM_GET_COUNTER(&htim3);
+    enc_cnt_TIM4 = -(int16_t)__HAL_TIM_GET_COUNTER(&htim4);
+
+    HAL_Delay(10);
 
   }
   /* USER CODE END 3 */
