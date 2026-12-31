@@ -6,7 +6,7 @@
 | --- | --- |
 | 기간 | 2026/11/09 ~ 진행 중 |
 | 분류 | 개인 프로젝트 · Embedded / Firmware / Hardware |
-| 현재 단계 | 🔄 3단계 진행 중 (전원·차체 마무리, STM32 개발 환경 구축 완료) |
+| 현재 단계 | 🔄 3단계 진행 중 (PWM 모터 구동 완료) |
 | MCU / 보드 | STM32G474RE (NUCLEO-G474RE) |
 | 메인 컴퓨터 | NVIDIA Jetson Nano |
 
@@ -125,4 +125,4 @@ Autonomous-Car-Project/
 - [프로젝트 상세 문서](docs/자율주행%20자동차%20프로젝트.md): 시스템 구성, 전류 예산, 로드맵, 부품 선정 근거, 개발 규칙
   - 작성 예정: 대표 이미지, 핵심 기술, 실행 흐름과 타이밍, CAN 메시지 표, 상태 머신, 모듈/함수 표, MCU 핀 맵, 핵심 구현, 문제 해결 과정, 결과/검증, 회고
 - 전원 라인 구성도 원본: [hardware/전원 라인 구성도](hardware/전원%20라인%20구성도) (draw.io 형식)
-- 시연 영상, 보고서: 준비 중
+- [Youtube](https://www.youtube.com/@jun_Autonomous-Car-Project)
