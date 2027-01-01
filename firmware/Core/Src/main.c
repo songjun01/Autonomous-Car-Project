@@ -32,6 +32,7 @@
 #include <stdio.h>
 
 #include "motor.h"
+#include "servo.h"
 
 /* USER CODE END Includes */
 
@@ -55,21 +56,28 @@
 /* USER CODE BEGIN PV */
 
 Motor motor_L = {
-    .htim = &htim1,
-    .channel = TIM_CHANNEL_1,
-    .dir_port = MOTOR_L_DIR_GPIO_Port,
-    .dir_pin = MOTOR_L_DIR_Pin,
-    .forward_level = GPIO_PIN_SET,
-    .duty_permille = 0
+  .htim = &htim1,
+  .channel = TIM_CHANNEL_1,
+  .dir_port = MOTOR_L_DIR_GPIO_Port,
+  .dir_pin = MOTOR_L_DIR_Pin,
+  .forward_level = GPIO_PIN_SET,
+  .duty_permille = 0
 };
 
 Motor motor_R = {
-    .htim = &htim1,
-    .channel = TIM_CHANNEL_2,
-    .dir_port = MOTOR_R_DIR_GPIO_Port,
-    .dir_pin = MOTOR_R_DIR_Pin,
-    .forward_level = GPIO_PIN_RESET,
-    .duty_permille = 0
+  .htim = &htim1,
+  .channel = TIM_CHANNEL_2,
+  .dir_port = MOTOR_R_DIR_GPIO_Port,
+  .dir_pin = MOTOR_R_DIR_Pin,
+  .forward_level = GPIO_PIN_RESET,
+  .duty_permille = 0
+};
+
+
+Servo servo = {
+  .htim = &htim15,
+  .channel = TIM_CHANNEL_1,
+  .offset_us = 0
 };
 
 uint8_t rx_data;
@@ -137,6 +145,8 @@ int main(void)
   Motor_Init(&motor_L);
   Motor_Init(&motor_R);
 
+  Servo_Init(&servo);
+
   /* USER CODE END 2 */
 
 
@@ -165,10 +175,22 @@ int main(void)
         Motor_SetDuty(&motor_L, -100);
         Motor_SetDuty(&motor_R, -100);
         break;
-
+      
       case 'x':
         Motor_Stop(&motor_L);
         Motor_Stop(&motor_R);
+        break;
+
+      case 'a':
+        Servo_SetOffset(&servo, -300);
+        break;
+      
+      case 'd':
+        Servo_SetOffset(&servo, 300);
+        break;
+
+      case 'c':
+        Servo_SetOffset(&servo, 0);
         break;
 
       default:
@@ -243,7 +265,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart->Instance == LPUART1)
     {
-      if ((rx_data == 'w') || (rx_data == 's') || (rx_data == 'x'))
+      if ((rx_data == 'w') || (rx_data == 's') || (rx_data == 'x') || (rx_data == 'a') || (rx_data == 'd') || (rx_data == 'c'))
         {
             rx_cmd = rx_data;
         }
