@@ -32,6 +32,7 @@
 #include <stdio.h>
 
 #include "motor.h"
+#include "encoder.h"
 #include "servo.h"
 
 /* USER CODE END Includes */
@@ -74,6 +75,17 @@ Motor motor_R = {
 };
 
 
+Encoder encoder_L = {
+  .htim = &htim3,
+  .direction = 1
+};
+
+Encoder encoder_R = {
+  .htim = &htim4,
+  .direction = -1
+};
+
+
 Servo servo = {
   .htim = &htim15,
   .channel = TIM_CHANNEL_1,
@@ -83,6 +95,8 @@ Servo servo = {
 uint8_t rx_data;
 
 volatile uint8_t rx_cmd = 0;
+
+volatile uint8_t speed_flag = 0;
 
 /* USER CODE END PV */
 
@@ -138,14 +152,18 @@ int main(void)
   MX_LPUART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  HAL_TIM_Base_Start_IT(&htim6);
-
-  HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 1);
-
   Motor_Init(&motor_L);
   Motor_Init(&motor_R);
 
+  Encoder_Init(&encoder_L);
+  Encoder_Init(&encoder_R);
+
   Servo_Init(&servo);
+
+  
+  HAL_TIM_Base_Start_IT(&htim6);
+
+  HAL_UART_Receive_IT(&hlpuart1, (uint8_t *)&rx_data, 1);
 
   /* USER CODE END 2 */
 
@@ -200,6 +218,27 @@ int main(void)
     if (cmd != 0)
     {
       printf("cmd: %c\r\n", cmd);
+    }
+
+
+
+    if (speed_flag)
+    {
+      static uint8_t print_cnt = 0;
+
+      speed_flag = 0;
+
+      Encoder_CalcRPM(&encoder_L);
+      Encoder_CalcRPM(&encoder_R);
+
+      if (++print_cnt >= 10)   // 100ms마다 출력
+      {
+        print_cnt = 0;
+        printf("cnt %d %d | rpm %d %d\r\n",
+           encoder_L.direction * (int16_t)encoder_L.prev_count,
+           encoder_R.direction * (int16_t)encoder_R.prev_count,
+           (int)encoder_L.rpm, (int)encoder_R.rpm);
+      }
     }
 
   }
@@ -257,7 +296,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM6)
     {
+      static uint8_t ms = 0;
 
+      if (++ms >= 10)
+      {
+        ms = 0;
+        speed_flag = 1;
+      }
     }
 }
 
