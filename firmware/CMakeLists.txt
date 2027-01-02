@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     App/Src/motor.c
     App/Src/servo.c
+    App/Src/encoder.c
 )
 
 # Add include paths
